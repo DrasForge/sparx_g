@@ -29,7 +29,7 @@ if(
         $stmt->bindParam(":uid", $data->requested_by);
 
         if($stmt->execute()) {
-            // Log Action
+            
             Logger::log($db, $data->requested_by, 'Transfer Requested', "Transfer from Branch " . $data->source_branch_id . " to " . $data->dest_branch_id);
 
             http_response_code(201);

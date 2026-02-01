@@ -1,9 +1,9 @@
--- GPOS Database Schema
+
 
 CREATE DATABASE IF NOT EXISTS gpos_db;
 USE gpos_db;
 
--- Users Table
+
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- OTP Codes Table [NEW]
+
 CREATE TABLE IF NOT EXISTS otp_codes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS otp_codes (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- Branches Table
+
 CREATE TABLE IF NOT EXISTS branches (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS branches (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Products Table
+
 CREATE TABLE IF NOT EXISTS products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     sku VARCHAR(50) UNIQUE NOT NULL,
@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS products (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Inventory Table (Centralized, partitioned by branch)
+
 CREATE TABLE IF NOT EXISTS inventory (
     id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS inventory (
     UNIQUE KEY unique_product_branch (product_id, branch_id)
 );
 
--- Sales Table
+
 CREATE TABLE IF NOT EXISTS sales (
     id INT AUTO_INCREMENT PRIMARY KEY,
     transaction_id VARCHAR(50) UNIQUE NOT NULL,
@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS sales (
     FOREIGN KEY (branch_id) REFERENCES branches(id)
 );
 
--- Sales Items Table
+
 CREATE TABLE IF NOT EXISTS sales_items (
     id INT AUTO_INCREMENT PRIMARY KEY,
     sale_id INT NOT NULL,
@@ -84,7 +84,7 @@ CREATE TABLE IF NOT EXISTS sales_items (
     FOREIGN KEY (product_id) REFERENCES products(id)
 );
 
--- Transfers Table
+
 CREATE TABLE IF NOT EXISTS transfers (
     id INT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NOT NULL,
@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS transfers (
     FOREIGN KEY (approved_by) REFERENCES users(id)
 );
 
--- Audit Log Table
+
 CREATE TABLE IF NOT EXISTS audit_logs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT,
@@ -114,7 +114,7 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
--- Seed Initial Data
+
 INSERT IGNORE INTO branches (name, address) VALUES 
 ('Main Branch', '123 Main St'),
 ('Branch 2', '456 Second Ave'),
@@ -122,6 +122,6 @@ INSERT IGNORE INTO branches (name, address) VALUES
 ('Branch 4', '101 Fourth Rd'),
 ('Branch 5', '202 Fifth Ln');
 
--- Default Admin User (Password: admin123) - INSECURE, FOR DEV ONLY
+
 INSERT IGNORE INTO users (username, password_hash, role, branch_id) VALUES 
 ('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin', 1);

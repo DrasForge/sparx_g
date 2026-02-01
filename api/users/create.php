@@ -15,7 +15,7 @@ if(
     !empty($data->role)
 ) {
     try {
-        // Check if username exists
+        
         $checkQuery = "SELECT id FROM users WHERE username = :username";
         $checkStmt = $db->prepare($checkQuery);
         $checkStmt->bindParam(':username', $data->username);
@@ -39,10 +39,10 @@ if(
         $stmt->bindParam(":branch", $branch);
 
         if($stmt->execute()) {
-            // Log Action (assuming admin_id is passed for tracking)
+            
             $adminId = isset($data->admin_id) ? $data->admin_id : null; 
-            // If admin_id is null, it might fail FK if strict. But assuming we passed it.
-            // Actually, let's make sure we pass it from frontend.
+            
+            
             if($adminId) {
                 Logger::log($db, $adminId, 'User Created', "Created user: " . $data->username);
             }

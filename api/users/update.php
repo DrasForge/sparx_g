@@ -11,7 +11,7 @@ $data = json_decode(file_get_contents("php://input"));
 
 if(!empty($data->id)) {
     try {
-        // Build dynamic query
+        
         $fields = [];
         $params = [':id' => $data->id];
         
@@ -20,7 +20,7 @@ if(!empty($data->id)) {
             $params[':role'] = $data->role;
         }
         
-        if(isset($data->branch_id)) { // Allow null/0
+        if(isset($data->branch_id)) { 
             $fields[] = "branch_id = :branch";
             $params[':branch'] = $data->branch_id;
         }

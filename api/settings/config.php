@@ -14,7 +14,7 @@ if ($method === 'GET') {
         $query = "SELECT setting_key, setting_value FROM settings";
         $stmt = $db->prepare($query);
         $stmt->execute();
-        $settings = $stmt->fetchAll(PDO::FETCH_KEY_PAIR); // Returns ['tax_rate' => '12', ...]
+        $settings = $stmt->fetchAll(PDO::FETCH_KEY_PAIR); 
         
         echo json_encode($settings);
     } catch (PDOException $e) {
@@ -24,8 +24,8 @@ if ($method === 'GET') {
 } elseif ($method === 'POST') {
     $data = json_decode(file_get_contents("php://input"));
     
-    // Authorization Check (Simplified - relying on frontend role check for now, but should verify user role via token in real app)
-    // Ideally we decode JWT here to verify Admin role. 
+    
+    
 
     if (!empty($data->settings) && is_array($data->settings)) {
         try {

@@ -18,8 +18,8 @@ if(isset($data->user_id) && isset($data->code)) {
     $stmt->execute();
 
     if($stmt->rowCount() > 0) {
-        // OTP Valid
-        // Optional: Delete used OTP
+        
+        
         $del = "DELETE FROM otp_codes WHERE user_id = :user_id";
         $delStmt = $db->prepare($del);
         $delStmt->bindParam(":user_id", $data->user_id);

@@ -6,13 +6,13 @@ import { Award, Package } from 'lucide-react';
 
 const Reports = () => {
     const { user } = useAuth();
-    const [activeTab, setActiveTab] = useState('overview'); // overview, transactions, audit
+    const [activeTab, setActiveTab] = useState('overview'); 
     const [topProducts, setTopProducts] = useState([]);
     const [transactions, setTransactions] = useState([]);
     const [auditLogs, setAuditLogs] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    // Filters
+    
     const [branches, setBranches] = useState([]);
     const [selectedBranch, setSelectedBranch] = useState('');
 
@@ -68,7 +68,7 @@ const Reports = () => {
                     <p className="text-gray-400">Detailed insights into your sales performance.</p>
                 </div>
 
-                {/* Branch Filter */}
+                {}
                 {user.role === 'admin' && (
                     <div className="flex items-center gap-2 bg-gray-800 p-2 rounded-lg border border-gray-700">
                         <span className="text-sm text-gray-400 px-2">Filter Branch:</span>
@@ -88,7 +88,7 @@ const Reports = () => {
                 )}
             </div>
 
-            {/* Tabs */}
+            {}
             <div className="flex border-b border-gray-700 mb-8">
                 <button
                     onClick={() => setActiveTab('overview')}
@@ -114,7 +114,7 @@ const Reports = () => {
 
             {!loading && activeTab === 'overview' && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                    {/* Top Products Chart */}
+                    {}
                     <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                         <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
                             <Award className="text-yellow-500" />
@@ -137,7 +137,7 @@ const Reports = () => {
                         </div>
                     </div>
 
-                    {/* Top Products Table */}
+                    {}
                     <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                         <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
                             <Package className="text-blue-500" />

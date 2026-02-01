@@ -9,7 +9,7 @@ $db = $database->getConnection();
 $data = json_decode(file_get_contents("php://input"));
 
 if(isset($data->user_id)) {
-    // Generate 6 digit code
+    
     $code = rand(100000, 999999);
     $expires = date('Y-m-d H:i:s', strtotime('+5 minutes'));
 
@@ -20,8 +20,8 @@ if(isset($data->user_id)) {
     $stmt->bindParam(":expires", $expires);
 
     if($stmt->execute()) {
-        // In real app, send via SMS/Email. Here, return it for dev.
-        echo json_encode(array("message" => "OTP sent.", "code" => $code)); // REMOVE 'code' in production!
+        
+        echo json_encode(array("message" => "OTP sent.", "code" => $code)); 
     } else {
         http_response_code(503);
         echo json_encode(array("message" => "Unable to send OTP."));

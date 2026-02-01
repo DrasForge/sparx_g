@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // Check local storage for existing session
+        
         const storedUser = localStorage.getItem('user');
         if (token && storedUser) {
             setUser(JSON.parse(storedUser));
@@ -24,7 +24,7 @@ export const AuthProvider = ({ children }) => {
             const response = await axios.post('/api/auth/login.php', { username, password });
             const { user, token } = response.data;
 
-            // Direct Login (No MFA)
+            
             localStorage.setItem('token', token);
             localStorage.setItem('user', JSON.stringify(user));
 
@@ -40,7 +40,7 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-    // verifyOTP removed as per Phase 12 requirements
+    
 
     const logout = () => {
         localStorage.removeItem('token');

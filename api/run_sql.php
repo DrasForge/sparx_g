@@ -17,7 +17,7 @@ foreach ($files as $file) {
         $db->exec($sql);
         echo "Success.\n";
     } catch (PDOException $e) {
-        // Ignore "Duplicate column" or "Table exists" errors securely
+        
         if (strpos($e->getMessage(), "Duplicate column") !== false || strpos($e->getMessage(), "already exists") !== false) {
              echo "Already applied (Skipped).\n";
         } else {

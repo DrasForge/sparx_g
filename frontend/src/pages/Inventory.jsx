@@ -23,18 +23,18 @@ const Inventory = () => {
         );
     }
 
-    // Admin Branch Selection
+    
     const [branches, setBranches] = useState([]);
     const [selectedBranchId, setSelectedBranchId] = useState(user?.branch_id || 1);
 
-    // Debounce search
+    
     const [debouncedSearch, setDebouncedSearch] = useState('');
     useEffect(() => {
         const timer = setTimeout(() => setDebouncedSearch(search), 500);
         return () => clearTimeout(timer);
     }, [search]);
 
-    // Fetch Branches if Admin
+    
     useEffect(() => {
         if (user.role === 'admin') {
             axios.get('/api/settings/update_branch.php')
@@ -46,7 +46,7 @@ const Inventory = () => {
     const fetchInventory = useCallback(async (page = 1) => {
         setLoading(true);
         try {
-            // Use selectedBranchId if admin, otherwise user's branch
+            
             const branchId = user.role === 'admin' ? selectedBranchId : (user?.branch_id || 1);
 
             const res = await axios.get(`/api/inventory/read.php?page=${page}&limit=12&search=${debouncedSearch}&branch_id=${branchId}`);
@@ -63,7 +63,7 @@ const Inventory = () => {
         fetchInventory(pagination.current_page);
     }, [fetchInventory]);
 
-    // Handle Page Change
+    
     const handlePageChange = (newPage) => {
         if (newPage >= 1 && newPage <= pagination.total_pages) {
             setPagination(prev => ({ ...prev, current_page: newPage }));
@@ -71,7 +71,7 @@ const Inventory = () => {
         }
     };
 
-    // Helper to color stock status
+    
     const getStockStatus = (qty, reorder) => {
         if (qty === 0) return { label: 'Out of Stock', color: 'text-red-400 bg-red-400/10' };
         if (qty <= reorder) return { label: 'Low Stock', color: 'text-yellow-400 bg-yellow-400/10' };
@@ -80,7 +80,7 @@ const Inventory = () => {
 
     return (
         <div>
-            {/* Header */}
+            {}
             <div className="flex justify-between items-center mb-8">
                 <div>
                     <h1 className="text-3xl font-bold mb-2">Inventory Management</h1>
@@ -93,7 +93,7 @@ const Inventory = () => {
                             value={selectedBranchId}
                             onChange={(e) => {
                                 setSelectedBranchId(Number(e.target.value));
-                                setPagination(prev => ({ ...prev, current_page: 1 })); // Reset to page 1 on branch change
+                                setPagination(prev => ({ ...prev, current_page: 1 })); 
                             }}
                         >
                             {branches.map(branch => (
@@ -111,7 +111,7 @@ const Inventory = () => {
                 </div>
             </div>
 
-            {/* Filters */}
+            {}
             <div className="bg-gray-800/50 border border-gray-700 rounded-xl p-4 mb-6 flex gap-4">
                 <div className="relative flex-1">
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
@@ -129,7 +129,7 @@ const Inventory = () => {
                 </button>
             </div>
 
-            {/* Grid Content */}
+            {}
             {loading ? (
                 <div className="h-96 flex items-center justify-center">
                     <Loader className="animate-spin text-blue-500" size={40} />
@@ -189,7 +189,7 @@ const Inventory = () => {
                 </div>
             )}
 
-            {/* Pagination Controls */}
+            {}
             {!loading && (
                 <div className="flex justify-between items-center bg-gray-800/50 p-4 border border-gray-700 rounded-xl">
                     <span className="text-gray-400 text-sm">

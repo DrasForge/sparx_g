@@ -10,7 +10,7 @@ $db = $database->getConnection();
 $branch_id = isset($_GET['branch_id']) ? (int)$_GET['branch_id'] : null;
 
 try {
-    // 1. Today's Sales
+    
     $salesQuery = "SELECT SUM(total) as total, COUNT(*) as count FROM sales WHERE DATE(created_at) = CURDATE()";
     if ($branch_id) $salesQuery .= " AND branch_id = :bid";
     
@@ -19,8 +19,8 @@ try {
     $stmt->execute();
     $salesData = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // 2. Low Stock Count
-    $stockQuery = "SELECT COUNT(*) as low_stock FROM inventory WHERE quantity <= 5"; // Hardcoded threshold for now
+    
+    $stockQuery = "SELECT COUNT(*) as low_stock FROM inventory WHERE quantity <= 5"; 
     if ($branch_id) $stockQuery .= " AND branch_id = :bid";
     
     $stmt = $db->prepare($stockQuery);
@@ -28,7 +28,7 @@ try {
     $stmt->execute();
     $stockData = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // 3. Recent Transactions
+    
     $recentQuery = "SELECT id, customer_name, total as total_amount, created_at FROM sales";
     if ($branch_id) $recentQuery .= " WHERE branch_id = :bid";
     $recentQuery .= " ORDER BY created_at DESC LIMIT 5";

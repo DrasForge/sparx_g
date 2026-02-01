@@ -16,7 +16,7 @@ if (!isset($_GET['shift_id'])) {
 $shift_id = $_GET['shift_id'];
 
 try {
-    // 1. Get Shift Info (Starting Cash)
+    
     $shiftQuery = "SELECT starting_cash, start_time FROM shifts WHERE id = :sid";
     $stmt = $db->prepare($shiftQuery);
     $stmt->bindParam(':sid', $shift_id);
@@ -27,22 +27,22 @@ try {
         throw new Exception("Shift not found.");
     }
 
-    // 2. Calculate Cash Sales (Strictly 'Cash' payment method)
-    // Note: Adjust 'Cash' string literal if your DB uses different casing (e.g. 'cash')
+    
+    
     $cashQuery = "SELECT COALESCE(SUM(total), 0) as total FROM sales WHERE shift_id = :sid AND payment_method = 'Cash'";
     $stmt = $db->prepare($cashQuery);
     $stmt->bindParam(':sid', $shift_id);
     $stmt->execute();
     $cashSales = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
 
-    // 3. Calculate Non-Cash Sales (GCash, Card, etc.)
+    
     $nonCashQuery = "SELECT COALESCE(SUM(total), 0) as total FROM sales WHERE shift_id = :sid AND payment_method != 'Cash'";
     $stmt = $db->prepare($nonCashQuery);
     $stmt->bindParam(':sid', $shift_id);
     $stmt->execute();
     $nonCashSales = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
 
-    // 4. Transaction Count
+    
     $countQuery = "SELECT COUNT(*) as count FROM sales WHERE shift_id = :sid";
     $stmt = $db->prepare($countQuery);
     $stmt->bindParam(':sid', $shift_id);

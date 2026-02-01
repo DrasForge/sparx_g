@@ -11,8 +11,8 @@ $data = json_decode(file_get_contents("php://input"));
 
 if(!empty($data->id)) {
     try {
-        // Prevent deleting the last Admin (optional safety check)
-        // ...
+        
+        
 
         $query = "DELETE FROM users WHERE id = :id";
         $stmt = $db->prepare($query);

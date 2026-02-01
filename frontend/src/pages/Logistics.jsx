@@ -9,13 +9,13 @@ const Logistics = () => {
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { user } = useAuth();
-    const [filter, setFilter] = useState('all'); // all, pending, completed
+    const [filter, setFilter] = useState('all'); 
 
-    // Admin Branch Selection
+    
     const [branches, setBranches] = useState([]);
     const [selectedBranchId, setSelectedBranchId] = useState(user?.branch_id || 1);
 
-    // Fetch Branches if Admin
+    
     useEffect(() => {
         if (user.role === 'admin') {
             axios.get('/api/settings/update_branch.php')
@@ -27,7 +27,7 @@ const Logistics = () => {
     const fetchTransfers = async () => {
         setLoading(true);
         try {
-            // Use selectedBranchId if admin, otherwise user's branch
+            
             const branchId = user.role === 'admin' ? selectedBranchId : (user?.branch_id || '');
 
             const res = await axios.get(`/api/logistics/read_transfers.php?branch_id=${branchId}&role=${user.role}`);
@@ -109,7 +109,7 @@ const Logistics = () => {
                 </div>
             </div>
 
-            {/* Tabs */}
+            {}
             <div className="flex gap-4 mb-6 border-b border-gray-800 pb-2">
                 {['all', 'pending', 'history'].map(f => (
                     <button
@@ -122,7 +122,7 @@ const Logistics = () => {
                 ))}
             </div>
 
-            {/* List */}
+            {}
             {loading ? (
                 <div className="h-64 flex items-center justify-center">
                     <Loader className="animate-spin text-blue-500" size={32} />

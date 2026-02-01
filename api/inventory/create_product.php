@@ -34,7 +34,7 @@ if(
         if($stmt->execute()) {
             $product_id = $db->lastInsertId();
 
-            // Initialize Inventory for all branches (0 stock)
+            
             $branchQuery = "SELECT id FROM branches";
             $branches = $db->query($branchQuery)->fetchAll(PDO::FETCH_COLUMN);
 
@@ -46,7 +46,7 @@ if(
                 $invStmt->execute();
             }
 
-            // Log Action
+            
             $adminId = isset($data->admin_id) ? $data->admin_id : null;
             if($adminId) {
                 Logger::log($db, $adminId, 'Product Created', "SKU: " . $data->sku . " | Name: " . $data->name);

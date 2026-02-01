@@ -10,11 +10,11 @@ $db = $database->getConnection();
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 20;
 $search = isset($_GET['search']) ? $_GET['search'] : '';
-$branch_id = isset($_GET['branch_id']) ? (int)$_GET['branch_id'] : 1; // Default to Main Branch
+$branch_id = isset($_GET['branch_id']) ? (int)$_GET['branch_id'] : 1; 
 $offset = ($page - 1) * $limit;
 
 try {
-    // Determine total count for pagination
+    
     $countQuery = "SELECT COUNT(*) as total FROM products p";
     if (!empty($search)) {
         $countQuery .= " WHERE p.name LIKE :search OR p.sku LIKE :search";
@@ -28,7 +28,7 @@ try {
     $stmtCount->execute();
     $total = $stmtCount->fetch(PDO::FETCH_ASSOC)['total'];
     
-    // Fetch Data with Inventory for specific branch
+    
     $query = "SELECT p.*, i.quantity, i.reorder_point 
               FROM products p 
               LEFT JOIN inventory i ON p.id = i.product_id AND i.branch_id = :branch_id 

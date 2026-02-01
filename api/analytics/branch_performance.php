@@ -8,7 +8,7 @@ $database = new Database();
 $db = $database->getConnection();
 
 try {
-    // 1. Get All Branches
+    
     $branchQuery = "SELECT id, name FROM branches";
     $stmt = $db->prepare($branchQuery);
     $stmt->execute();
@@ -19,7 +19,7 @@ try {
     foreach ($branches as $branch) {
         $bid = $branch['id'];
 
-        // 2. Sales & Transaction Count (Today)
+        
         $salesQuery = "SELECT SUM(total) as total_sales, COUNT(*) as transaction_count 
                        FROM sales 
                        WHERE branch_id = :bid AND DATE(created_at) = CURDATE()";
@@ -28,8 +28,8 @@ try {
         $salesStmt->execute();
         $salesData = $salesStmt->fetch(PDO::FETCH_ASSOC);
 
-        // 3. Sold Count (Sum of quantities from sales_items linked to sales today)
-        // Note: This matches "sales: 213 sold today" requirement (assuming units sold, not just transactions)
+        
+        
         $itemsQuery = "SELECT SUM(si.quantity) as items_sold 
                        FROM sales_items si 
                        JOIN sales s ON si.sale_id = s.id 
@@ -39,7 +39,7 @@ try {
         $itemsStmt->execute();
         $itemsData = $itemsStmt->fetch(PDO::FETCH_ASSOC);
 
-        // 4. Low Stock
+        
         $stockQuery = "SELECT COUNT(*) as low_stock FROM inventory WHERE branch_id = :bid AND quantity <= 5";
         $stockStmt = $db->prepare($stockQuery);
         $stockStmt->bindParam(':bid', $bid);

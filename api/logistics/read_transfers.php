@@ -10,7 +10,7 @@ $db = $database->getConnection();
 $branch_id = isset($_GET['branch_id']) ? (int)$_GET['branch_id'] : null;
 $role = isset($_GET['role']) ? $_GET['role'] : '';
 
-// Admin sees all. Others see transfers where their branch is source OR dest.
+
 try {
     $query = "SELECT t.*, 
                 p.name as product_name, p.sku,

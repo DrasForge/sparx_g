@@ -9,13 +9,13 @@ const Settings = () => {
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState({ type: '', text: '' });
 
-    // Profile State
+    
     const [passwordData, setPasswordData] = useState({ current: '', new: '', confirm: '' });
 
-    // Config State
+    
     const [config, setConfig] = useState({ tax_rate: '' });
 
-    // Branch State
+    
     const [branches, setBranches] = useState([]);
     const [editingBranch, setEditingBranch] = useState(null);
 
@@ -103,7 +103,7 @@ const Settings = () => {
         <div className="max-w-4xl mx-auto">
             <h1 className="text-3xl font-bold mb-8">Settings</h1>
 
-            {/* Tabs */}
+            {}
             <div className="flex gap-4 border-b border-gray-800 mb-8 overflow-x-auto">
                 <button
                     onClick={() => setActiveTab('profile')}
@@ -129,7 +129,7 @@ const Settings = () => {
                 )}
             </div>
 
-            {/* Content */}
+            {}
             <div className="bg-gray-800 rounded-xl p-6 border border-gray-700 min-h-[400px]">
                 {message.text && (
                     <div className={`mb-6 p-4 rounded-lg flex items-center gap-2 ${message.type === 'success' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-red-500/10 text-red-500'}`}>

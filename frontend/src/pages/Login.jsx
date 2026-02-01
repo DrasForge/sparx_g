@@ -6,7 +6,7 @@ import { User, Lock, ArrowRight, Loader } from 'lucide-react';
 const Login = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
-    const [role, setRole] = useState('admin'); // admin, inventory_manager, cashier
+    const [role, setRole] = useState('admin'); 
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const { login } = useAuth();
@@ -17,8 +17,8 @@ const Login = () => {
         setError('');
         setIsLoading(true);
 
-        // Optional: Check if the user is logging in with the correct role expectation
-        // (This is just UI level, backend validates actual role)
+        
+        
 
         const result = await login(username, password);
 
@@ -39,7 +39,7 @@ const Login = () => {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-[#0f1014] relative overflow-hidden">
-            {/* Abstract Background Shapes */}
+            {}
             <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-600/20 rounded-full blur-[120px]" />
             <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-emerald-500/10 rounded-full blur-[120px]" />
 
@@ -53,7 +53,7 @@ const Login = () => {
                         <p className="text-gray-400 mt-2 text-sm uppercase tracking-widest">Global Point of Sale</p>
                     </div>
 
-                    {/* Role Tabs */}
+                    {}
                     <div className="flex p-1 bg-gray-900/50 rounded-xl mb-6 border border-gray-700">
                         {roles.map((r) => (
                             <button

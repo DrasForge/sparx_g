@@ -1,5 +1,5 @@
 <?php
-// Simulate a login request to capture raw output
+
 $url = 'http://localhost/sparx/api/auth/login.php';
 $data = array('username' => 'admin', 'password' => 'admin123');
 
@@ -8,7 +8,7 @@ $options = array(
         'header'  => "Content-type: application/json\r\n",
         'method'  => 'POST',
         'content' => json_encode($data),
-        'ignore_errors' => true // To capture 401/500 responses
+        'ignore_errors' => true 
     )
 );
 

@@ -28,7 +28,7 @@ const PaymentModal = ({ isOpen, onClose, total, onConfirm }) => {
     const handleSubmit = (e) => {
         e.preventDefault();
         if (method === 'cash' && parseFloat(amount) < total) {
-            return; // Invalid
+            return; 
         }
         if (method === 'gcash' && !refNo) {
             return;

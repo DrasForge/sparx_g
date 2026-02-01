@@ -12,7 +12,7 @@ $branch_id = isset($_GET['branch_id']) ? (int)$_GET['branch_id'] : 1;
 $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 10;
 
 try {
-    // Only fetch active products with price and stock at current branch
+    
     $query = "SELECT p.id, p.sku, p.name, p.price, p.category, i.quantity 
               FROM products p 
               JOIN inventory i ON p.id = i.product_id 

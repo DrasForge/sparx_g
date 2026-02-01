@@ -14,7 +14,7 @@ if (
     !empty($data->current_password)
 ) {
     try {
-        // Verify current password first
+        
         $query = "SELECT password_hash FROM users WHERE id = :id";
         $stmt = $db->prepare($query);
         $stmt->bindParam(':id', $data->user_id);
@@ -23,7 +23,7 @@ if (
         if($stmt->rowCount() > 0) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
             if(password_verify($data->current_password, $row['password_hash'])) {
-                // Update to new password
+                
                 $newHash = password_hash($data->new_password, PASSWORD_BCRYPT);
                 $updateQuery = "UPDATE users SET password_hash = :hash WHERE id = :id";
                 $updateStmt = $db->prepare($updateQuery);

@@ -12,7 +12,7 @@ $data = json_decode(file_get_contents("php://input"));
 
 if (!empty($data->user_id) && !empty($data->branch_id) && isset($data->starting_cash)) {
     try {
-        // Check if user already has an open shift
+        
         $checkQuery = "SELECT id FROM shifts WHERE user_id = :uid AND status = 'open' LIMIT 1";
         $checkStmt = $db->prepare($checkQuery);
         $checkStmt->bindParam(':uid', $data->user_id);
@@ -24,7 +24,7 @@ if (!empty($data->user_id) && !empty($data->branch_id) && isset($data->starting_
             exit;
         }
 
-        // Start new shift
+        
         $query = "INSERT INTO shifts (user_id, branch_id, start_time, starting_cash, status) VALUES (:uid, :bid, NOW(), :sc, 'open')";
         $stmt = $db->prepare($query);
 

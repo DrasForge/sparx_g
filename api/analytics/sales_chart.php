@@ -11,7 +11,7 @@ $branch_id = isset($_GET['branch_id']) ? (int)$_GET['branch_id'] : null;
 $days = isset($_GET['days']) ? (int)$_GET['days'] : 7;
 
 try {
-    // Sales Trend (Last 7 Days)
+    
     $query = "SELECT DATE(created_at) as date, SUM(total_amount) as total 
               FROM sales 
               WHERE created_at >= DATE(NOW()) - INTERVAL :days DAY";

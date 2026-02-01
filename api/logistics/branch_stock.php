@@ -26,7 +26,7 @@ if ($product_id) {
         echo json_encode(array("message" => $e->getMessage()));
     }
 } else {
-    // Return all branches list if no product specified (helper)
+    
     try {
         $query = "SELECT id, name FROM branches";
         $stmt = $db->prepare($query);

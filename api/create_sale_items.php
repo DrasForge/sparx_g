@@ -17,8 +17,8 @@ function execSql($db, $sql, $msg) {
 
 echo "--- Creating Missing Tables ---\n";
 
-// Sale Items Table
-// Includes all columns identified in previous debugging: cost_price, subtotal, price_at_sale
+
+
 $sql = "CREATE TABLE IF NOT EXISTS sale_items (
     id INT AUTO_INCREMENT PRIMARY KEY,
     sale_id INT NOT NULL,
@@ -34,7 +34,7 @@ $sql = "CREATE TABLE IF NOT EXISTS sale_items (
 
 execSql($db, $sql, "Create sale_items table");
 
-// Verify
+
 try {
     $cols = $db->query("DESCRIBE sale_items")->fetchAll(PDO::FETCH_COLUMN);
     echo "sale_items columns: " . implode(', ', $cols) . "\n";

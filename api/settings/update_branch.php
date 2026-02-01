@@ -73,17 +73,17 @@ if ($method === 'GET') {
         echo json_encode(array("message" => "Incomplete data."));
     }
 } elseif ($method === 'DELETE') {
-    // Get ID from URL param ?id=X
+    
     $id = isset($_GET['id']) ? $_GET['id'] : die();
 
     try {
-        // Check for dependencies (inventory, sales)
-        // If strict mode:
+        
+        
         $check = $db->prepare("SELECT COUNT(*) FROM inventory WHERE branch_id = :id AND quantity > 0");
         $check->bindParam(':id', $id);
         $check->execute();
         if ($check->fetchColumn() > 0) {
-            http_response_code(409); // Conflict
+            http_response_code(409); 
             echo json_encode(array("message" => "Cannot delete branch with active inventory."));
             exit();
         }

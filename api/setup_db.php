@@ -11,9 +11,9 @@ try {
 
     $sql = file_get_contents(__DIR__ . '/../database/schema.sql');
     
-    // Split by semicolon so we can execute individually if needed? 
-    // Actually PDO might handle multiple queries if configured, but let's try raw exec.
-    // NOTE: Multi-statements might need emulation ON.
+    
+    
+    
     
     $conn->setAttribute(PDO::ATTR_EMULATE_PREPARES, 1);
     

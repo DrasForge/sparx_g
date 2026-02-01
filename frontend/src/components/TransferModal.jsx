@@ -9,7 +9,7 @@ const TransferModal = ({ isOpen, onClose, onSuccess }) => {
     const [search, setSearch] = useState('');
     const { user } = useAuth();
 
-    // Form State
+    
     const [productId, setProductId] = useState('');
     const [sourceBranch, setSourceBranch] = useState('');
     const [destBranch, setDestBranch] = useState(user?.branch_id || '');
@@ -20,11 +20,11 @@ const TransferModal = ({ isOpen, onClose, onSuccess }) => {
     const [error, setError] = useState('');
 
     useEffect(() => {
-        // Load Branches
+        
         axios.get('/api/logistics/branch_stock.php').then(res => setBranches(res.data));
     }, []);
 
-    // Search Products
+    
     useEffect(() => {
         if (search.length > 2) {
             axios.get(`/api/inventory/read.php?search=${search}&limit=5`).then(res => {
@@ -33,7 +33,7 @@ const TransferModal = ({ isOpen, onClose, onSuccess }) => {
         }
     }, [search]);
 
-    // Check Stock when Product/Source changes
+    
     useEffect(() => {
         if (productId && sourceBranch) {
             axios.get(`/api/logistics/branch_stock.php?product_id=${productId}`).then(res => {
@@ -93,7 +93,7 @@ const TransferModal = ({ isOpen, onClose, onSuccess }) => {
 
                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
 
-                    {/* Product Search */}
+                    {}
                     <div className="space-y-2">
                         <label className="text-sm font-medium text-gray-300">Search Product</label>
                         <input
@@ -102,7 +102,7 @@ const TransferModal = ({ isOpen, onClose, onSuccess }) => {
                             className="w-full p-2 bg-gray-900 border border-gray-600 rounded-lg text-white"
                             placeholder="Type SKU or Name..."
                         />
-                        {/* Dropdown for results */}
+                        {}
                         {search.length > 2 && products.length > 0 && (
                             <div className="max-h-40 overflow-y-auto bg-gray-900 border border-gray-700 rounded-lg mt-1">
                                 {products.map(p => (
@@ -112,7 +112,7 @@ const TransferModal = ({ isOpen, onClose, onSuccess }) => {
                                         onClick={() => {
                                             setProductId(p.id);
                                             setSearch(p.name);
-                                            setProducts([]); // hide dropdown
+                                            setProducts([]); 
                                         }}
                                     >
                                         <div className="text-sm text-white">{p.name}</div>
